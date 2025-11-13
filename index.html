@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國家行為支持專業認證提案</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .page-section {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link {
+            transition: all 0.2s ease-in-out;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900">
+
+    <!-- Chosen Palette: Calm Teal and Zinc -->
+    <!-- Application Structure Plan: The source is a linear slide deck (a persuasive argument). I've redesigned this into a non-linear, thematic SPA. A sticky top navigation bar (Header) allows users to jump to any key theme: The Problem, The Solution, International Models, ROI Analysis, and Action Plan. This structure allows users to explore the argument based on their interest, rather than being forced into a linear "slide-by-slide" progression. The "Home" section combines the introduction (Slide 1) and the conclusion (Slide 9) to frame the app's purpose immediately. This thematic grouping (e.g., combining Slides 3+6, 4+5) makes the information more digestible and user-friendly. -->
+    <!-- Visualization & Content Choices:
+        - Slide 2 (Pain Points): Goal: Inform. Method: 4-card grid (HTML/Tailwind). Interaction: None. Justification: Visually separates the 4 key problems better than a bullet list.
+        - Slide 3/6 (Solution/Plan): Goal: Compare/Organize. Method: 2-column grid for ABA vs. PBS (Slide 3) and a styled HTML table for the plan (Slide 6). Interaction: None. Justification: Clearly contrasts the concepts and structures the implementation plan.
+        - Slide 4/5 (Models/Pillars): Goal: Compare/Organize. Method: HTML table for model comparison (Slide 4) and a 3-card grid with Unicode icons (🎓, 👥, 📜) for the 3 Pillars (Slide 5). Interaction: None. Justification: Makes the 3 pillars more visual and engaging.
+        - Slide 7 (ROI): Goal: Compare/Persuade. Method: Chart.js Bar Chart. Interaction: Tooltip on hover. Justification: The 10-20% cost saving is the strongest quantitative point. A bar chart comparing "Cost With" vs. "Cost Without" certification visually proves this ROI, making it highly impactful. Library: Chart.js (Canvas).
+        - Slide 8 (Action Plan): Goal: Organize (Change). Method: Vertical timeline (HTML/Tailwind). Interaction: None. Justification: Visually represents the 2-year sequence, more engaging than a list.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="sticky top-0 z-50 w-full bg-white/95 shadow-md backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <span class="text-xl font-bold text-teal-700">專業認證提案</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <button class="nav-link bg-teal-600 text-white px-3 py-2 rounded-md text-sm font-medium" data-section="home">首頁</button>
+                        <button class="nav-link text-zinc-600 hover:bg-zinc-100 px-3 py-2 rounded-md text-sm font-medium" data-section="problem">危機與挑戰</button>
+                        <button class="nav-link text-zinc-600 hover:bg-zinc-100 px-3 py-2 rounded-md text-sm font-medium" data-section="solution">解決方案</button>
+                        <button class="nav-link text-zinc-600 hover:bg-zinc-100 px-3 py-2 rounded-md text-sm font-medium" data-section="models">國際典範</button>
+                        <button class="nav-link text-zinc-600 hover:bg-zinc-100 px-3 py-2 rounded-md text-sm font-medium" data-section="roi">效益分析 (ROI)</button>
+                        <button class="nav-link text-zinc-600 hover:bg-zinc-100 px-3 py-2 rounded-md text-sm font-medium" data-section="action-plan">行動藍圖</button>
+                    </div>
+                </div>
+            </div>
+            <div class="md:hidden py-2 overflow-x-auto">
+                <div class="flex items-baseline space-x-4">
+                    <button class="nav-link bg-teal-600 text-white px-3 py-2 rounded-md text-sm font-medium" data-section="home">首頁</button>
+                    <button class="nav-link text-zinc-600 hover:bg-zinc-100 px-3 py-2 rounded-md text-sm font-medium" data-section="problem">危機與挑戰</button>
+                    <button class="nav-link text-zinc-600 hover:bg-zinc-100 px-3 py-2 rounded-md text-sm font-medium" data-section="solution">解決方案</button>
+                    <button class="nav-link text-zinc-600 hover:bg-zinc-100 px-3 py-2 rounded-md text-sm font-medium" data-section="models">國際典範</button>
+                    <button class="nav-link text-zinc-600 hover:bg-zinc-100 px-3 py-2 rounded-md text-sm font-medium" data-section="roi">效益分析 (ROI)</button>
+                    <button class="nav-link text-zinc-600 hover:bg-zinc-100 px-3 py-2 rounded-md text-sm font-medium" data-section="action-plan">行動藍圖</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+
+        <!-- Section: Home (Slide 1 & 9) -->
+        <section id="home" class="page-section">
+            <div class="text-center bg-white p-8 md:p-16 rounded-lg shadow-lg">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-teal-700">國家行為支持的未來</h1>
+                <h2 class="text-3xl md:text-4xl font-bold text-zinc-800 mt-2">從成本到投資</h2>
+                <p class="mt-6 text-xl text-zinc-600 max-w-3xl mx-auto">
+                    本提案旨在說明建立國家級專業行為輔導認證體系的必要性與急迫性。這不僅是為了提升服務品質，更是為了將龐大的社會成本轉化為對國家未來的人才資產。
+                </p>
+            </div>
+            <div class="mt-12 bg-teal-700 text-white p-8 md:p-12 rounded-lg shadow-lg text-center">
+                <h3 class="text-3xl font-bold">我們的承諾與行動呼籲</h3>
+                <p class="mt-4 text-lg text-teal-100">
+                    我們承諾提供更人道、更科學、更有效的行為支持服務，讓所有面臨行為挑戰的國民都能獲得有尊嚴、高品質的專業協助。
+                </p>
+                <p class="mt-6 text-2xl font-bold text-white">
+                    我們請求政府支持立法，正式啟動國家行為輔導專業認證體系的建立！
+                </p>
+            </div>
+        </section>
+
+        <!-- Section: Problem (Slide 2) -->
+        <section id="problem" class="page-section hidden">
+            <h2 class="text-3xl font-bold text-center text-teal-700 mb-2">危機與挑戰</h2>
+            <h3 class="text-4xl font-bold text-center text-zinc-900 mb-8">社會痛點與專業鴻溝</h3>
+            <p class="text-center text-lg text-zinc-600 max-w-3xl mx-auto mb-12">
+                目前，我們在行為輔導服務上面臨著四大核心挑戰。這些問題不僅影響服務品質，更導致公共資源的持續浪費，形成一個亟需解決的惡性循環。
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-lg transform transition duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <h4 class="text-2xl font-bold text-red-600 mb-3">服務品質不一致</h4>
+                    <p class="text-zinc-700">
+                        缺乏國家級統一標準，各機構、學校、醫院的輔導成效落差大，服務品質全憑運氣。
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg transform transition duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <h4 class="text-2xl font-bold text-red-600 mb-3">專業基礎不足</h4>
+                    <p class="text-zinc-700">
+                        現有許多從業人員依賴個人經驗，而非具實證基礎的科學方法，導致輔導效果難以預測。
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg transform transition duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <h4 class="text-2xl font-bold text-red-600 mb-3">不當處遇風險</h4>
+                    <p class="text-zinc-700">
+                        缺乏倫理規範與專業督導機制，容易導致無效、不人道，甚至傷害個案的處遇方式。
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg transform transition duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <h4 class="text-2xl font-bold text-red-600 mb-3">資源浪費</h4>
+                    <p class="text-zinc-700">
+                        輔導成效不佳，導致個案不斷重複進入服務系統，長期消耗大量教育、醫療與社會福利公共資源。
+                    </D>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Solution (Slide 3 & 6) -->
+        <section id="solution" class="page-section hidden">
+            <h2 class="text-3xl font-bold text-center text-teal-700 mb-2">解決方案的升級</h2>
+            <h3 class="text-4xl font-bold text-center text-zinc-900 mb-8">從 ABA 到「正向行為支持 (PBS)」</h3>
+            <p class="text-center text-lg text-zinc-600 max-w-3xl mx-auto mb-12">
+                我們需要的不是零散的技術，而是一個完整的系統。本提案的核心是導入「正向行為支持 (PBS)」，這不只是技術的應用，更是哲學上的進化。
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-8 rounded-lg shadow-lg border-l-4 border-zinc-400">
+                    <h4 class="text-2xl font-bold text-zinc-700 mb-3">ABA (應用行為分析)</h4>
+                    <p class="text-zinc-600">
+                        是底層的**科學工具箱**，專注於找出行為功能並使用技術（如增強、消弱）來改變特定行為。
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg border-l-4 border-teal-500">
+                    <h4 class="text-2xl font-bold text-teal-700 mb-3">PBS (正向行為支持)</h4>
+                    <p class="text-zinc-600">
+                        是宏觀的**建築藍圖**，是 ABA 的進化版。它利用 ABA 的工具，但目標更為遠大：
+                    </p>
+                    <ul class="mt-4 list-disc list-inside space-y-2 text-zinc-700">
+                        <li><span class="font-bold">核心目標：</span> 提升個體的**生活品質**與社會融合。</li>
+                        <li><span class="font-bold">核心策略：</span> 強調**系統化預防**、**環境設計**和**替代技能教學**。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="text-3xl font-bold text-center text-zinc-900 mt-16 mb-8">我們的方案：建立國家級認證 (N-PBS-A)</h3>
+            <div class="bg-white p-8 rounded-lg shadow-lg overflow-x-auto">
+                <table class="min-w-full divide-y divide-zinc-200">
+                    <thead class="bg-zinc-100">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">建議項目</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">具體執行內容</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">依據國際標準</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-zinc-200">
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-zinc-900">認證機構</td>
+                            <td class="px-6 py-4 text-zinc-700">成立**國家行為輔導認證委員會** (獨立運作，排除政治干預)。</td>
+                            <td class="px-6 py-4 text-zinc-700">仿效 BACB 的獨立性。</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-zinc-900">核心課程</td>
+                            <td class="px-6 py-4 text-zinc-700">課程須涵蓋 PBS 理念、功能性行為評估 (FBA) 及**倫理規範**。</td>
+                            <td class="px-6 py-4 text-zinc-700">參考 QABA 納入倫理與核心知識。</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-zinc-900">資格掛鉤</td>
+                            <td class="px-6 py-4 text-zinc-700">將此認證與**特教教師、長照服務人員、社工**的職級與薪資掛鉤。</td>
+                            <td class="px-6 py-4 text-zinc-700">參考美國納入保險給付門檻。</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-zinc-900">督導體系</td>
+                            <td class="px-6 py-4 text-zinc-700">培訓具備經驗的分析師成為**國家級督導**，建立督導人力庫。</td>
+                            <td class="px-6 py-4 text-zinc-700">確保實習經驗的品質。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section: Models (Slide 4 & 5) -->
+        <section id="models" class="page-section hidden">
+            <h2 class="text-3xl font-bold text-center text-teal-700 mb-2">國際典範</h2>
+            <h3 class="text-4xl font-bold text-center text-zinc-900 mb-8">專業認證的必要性與機制</h3>
+            <p class="text-center text-lg text-zinc-600 max-w-3xl mx-auto mb-12">
+                我們並非閉門造車。全球成功的行為輔導服務，皆仰賴嚴謹的第三方專業認證。這些制度證實了標準化是可行且必要的。
+            </p>
+            <div class="bg-white p-8 rounded-lg shadow-lg overflow-x-auto mb-12">
+                <h4 class="text-2xl font-bold text-zinc-800 mb-4">國際黃金標準</h4>
+                <table class="min-w-full divide-y divide-zinc-200">
+                    <thead class="bg-zinc-100">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">認證組織</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">簡稱</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">核心價值</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">對政府的啟示</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-zinc-200">
+                        <tr>
+                            <td class="px-6 py-4 text-zinc-700">行為分析師認證委員會 (美/英/澳)</td>
+                            <td class="px-6 py-4 font-medium text-zinc-900">BCBA®</td>
+                            <td class="px-6 py-4 text-zinc-700">嚴格的學術與倫理標準。</td>
+                            <td class="px-6 py-4 text-teal-700 font-medium">認證可作為**服務品質的最高保證**。</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 text-zinc-700">國際行為分析師組織 (全球)</td>
+                            <td class="px-6 py-4 font-medium text-zinc-900">IBAO®</td>
+                            <td class="px-6 py-4 text-zinc-700">兼顧學歷與實戰經驗，推動全球專業化。</td>
+                            <td class="px-6 py-4 text-teal-700 font-medium">制度應具備**彈性**，鼓勵不同背景人才加入。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-3xl font-bold text-center text-zinc-900 mt-16 mb-8">國際認證制度的三大支柱</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-lg text-center">
+                    <span class="text-5xl">🎓</span>
+                    <h4 class="text-2xl font-bold text-zinc-800 mt-4 mb-3">1. 分級人才培育</h4>
+                    <p class="text-zinc-700">
+                        建立階梯式體系 (如: 技術員級 RBT/IBT $\to$ 分析師級 BCBA/IBA)，滿足不同層次的人力需求。
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg text-center">
+                    <span class="text-5xl">👥</span>
+                    <h4 class="text-2xl font-bold text-zinc-800 mt-4 mb-3">2. 強制督導與實習</h4>
+                    <p class="text-zinc-700">
+                        要求數百至上千小時的**專業督導實習**，確保理論與實務結合，具備處理複雜問題的能力。
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg text-center">
+                    <span class="text-5xl">📜</span>
+                    <h4 class="text-2xl font-bold text-zinc-800 mt-4 mb-3">3. 持續教育與倫理</h4>
+                    <p class="text-zinc-700">
+                        認證需定期續證，並強制要求完成**倫理學分**，以保護服務對象權益並確保知識更新。
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section: ROI (Slide 7) -->
+        <section id="roi" class="page-section hidden">
+            <h2 class="text-3xl font-bold text-center text-teal-700 mb-2">效益分析：從消耗到盈餘</h2>
+            <h3 class="text-4xl font-bold text-center text-zinc-900 mb-8">投資回報 (ROI)：行為支持的財政效益</h3>
+            <p class="text-center text-lg text-zinc-600 max-w-3xl mx-auto mb-12">
+                這項提案不只是支出，而是一項高回報的投資。專業的行為支持能顯著降低長期的社會總成本，將「消耗」轉為「盈餘」。
+            </p>
+            
+            <div class="bg-white p-4 md:p-8 rounded-lg shadow-lg mb-12">
+                <h4 class="text-2xl font-bold text-zinc-800 text-center mb-4">長期照護成本效益分析 (ROI)</h4>
+                <div class="chart-container">
+                    <canvas id="roiChart"></canvas>
+                </div>
+                <p class="text-center text-sm text-zinc-500 mt-4">
+                    國際研究指出，早期有效的 ABA/PBS 介入，可減少 10%～20% 的長期護理支出。上圖以 15% 減幅為例。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-xl font-bold text-teal-700 mb-2">教育資源效率提升</h4>
+                    <p class="text-zinc-700">
+                        專業認證教師能更有效管理班級，減少中途退學、情緒行為問題引發的教育資源重複投入。
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-xl font-bold text-teal-700 mb-2">政府責任與公信力</h4>
+                    <p class="text-zinc-700">
+                        確保國家資源用於最高標準的科學化服務，符合對弱勢族群服務的倫理承諾。
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-xl font-bold text-teal-700 mb-2">社會融合率提升</h4>
+                    <p class="text-zinc-700">
+                        行為困擾個體獲得有效支持後，能更成功地融入學校、社區和職場，成為社會貢獻者。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Action Plan (Slide 8) -->
+        <section id="action-plan" class="page-section hidden">
+            <h2 class="text-3xl font-bold text-center text-teal-700 mb-2">執行策略與初步建議</h2>
+            <h3 class="text-4xl font-bold text-center text-zinc-900 mb-8">提案啟動：第一階段的行動建議 (2年)</h3>
+            <p class="text-center text-lg text-zinc-600 max-w-3xl mx-auto mb-12">
+                我們建議一個務實的兩年啟動計畫，從法規、教育、督導和重點領域四個方面同時推進，為國家行為支持體系奠定穩固的基礎。
+            </p>
+
+            <div class="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-lg shadow-lg">
+                <ol class="relative border-l-4 border-teal-200 space-y-10 ml-4">                  
+                    <li class="ml-8">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-teal-600 rounded-full -left-4 ring-8 ring-white">
+                            <span class="text-white font-bold">1</span>
+                        </span>
+                        <h3 class="flex items-center text-2xl font-bold text-zinc-900">立法與規範</h3>
+                        <p class="mt-2 text-base font-normal text-zinc-700">
+                            通過相關法規，正式授權成立**國家行為輔導認證委員會**，確立其法律地位與職權。
+                        </p>
+                    </li>
+                    <li class="ml-8">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-teal-600 rounded-full -left-4 ring-8 ring-white">
+                            <span class="text-white font-bold">2</span>
+                        </span>
+                        <h3 class="text-2xl font-bold text-zinc-900">課程試點</h3>
+                        <p class="mt-2 text-base font-normal text-zinc-700">
+                            指定重點大學或專業培訓機構，開設符合國際標準的** PBS 認證課程**，開始培育種子教師與專業人員。
+                        </p>
+                    </li>
+                    <li class="ml-8">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-teal-600 rounded-full -left-4 ring-8 ring-white">
+                            <span class="text-white font-bold">3</span>
+                        </span>
+                        <h3 class="text-2xl font-bold text-zinc-900">督導儲備</h3>
+                        <p class="mt-2 text-base font-normal text-zinc-700">
+                            優先培訓現有高階專業人員（如資深心理師、特教博士）成為**首批國家級督導**，建立督導人力庫。
+                        </p>
+                    </li>
+                    <li class="ml-8">
+                        <span class="absolute flex items-center justify-center w-8 h-8 bg-teal-600 rounded-full -left-4 ring-8 ring-white">
+                            <span class="text-white font-bold">4</span>
+                        </span>
+                        <h3 class="text-2xl font-bold text-zinc-900">重點領域強制推動</h3>
+                        <p class="mt-2 text-base font-normal text-zinc-700">
+                            將「行為輔導專業認證」列為**自閉症服務、情緒行為障礙特教班**等最急迫領域的必要上崗條件。
+                        </p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-zinc-800 text-zinc-400 mt-20">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 國家行為支持專業認證推動小組 (提案)</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.page-section');
+
+            function showSection(sectionId) {
+                sections.forEach(section => {
+                    if (section.id === sectionId) {
+                        section.classList.remove('hidden');
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    if (link.dataset.section === sectionId) {
+                        link.classList.add('bg-teal-600', 'text-white');
+                        link.classList.remove('text-zinc-600', 'hover:bg-zinc-100');
+                    } else {
+                        link.classList.remove('bg-teal-600', 'text-white');
+                        link.classList.add('text-zinc-600', 'hover:bg-zinc-100');
+                    }
+                });
+                window.scrollTo(0, 0);
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const sectionId = e.target.dataset.section;
+                    showSection(sectionId);
+                });
+            });
+
+            function initRoiChart() {
+                const ctx = document.getElementById('roiChart').getContext('2d');
+                if (window.myRoiChart) {
+                    window.myRoiChart.destroy();
+                }
+                window.myRoiChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['無專業認證 (現狀)', '導入PBS專業認證'],
+                        datasets: [{
+                            label: '預估長期成本',
+                            data: [100, 85],
+                            backgroundColor: [
+                                'rgba(244, 63, 94, 0.2)', // red-400 with opacity
+                                'rgba(20, 184, 166, 0.2)' // teal-500 with opacity
+                            ],
+                            borderColor: [
+                                'rgba(244, 63, 94, 1)', // red-400
+                                'rgba(20, 184, 166, 1)' // teal-500
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: '相對成本指數'
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed.y !== null) {
+                                            label += context.parsed.y + ' (相對指數)';
+                                        }
+                                        if (context.label.includes('導入')) {
+                                            return [label, '節省約 10-20% 成本'];
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            showSection('home');
+            initRoiChart();
+            
+            const roiLink = document.querySelector('[data-section="roi"]');
+            roiLink.addEventListener('click', initRoiChart);
+        });
+    </script>
+
+</body>
+</html>
